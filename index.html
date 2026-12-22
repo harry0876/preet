@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Preet 💛</title>
+    <link rel="stylesheet" href="Styles.css">
+</head>
+
+<body>
+
+    <!-- BOOT SCREEN -->
+    <div id="bootScreen" class="boot-screen">
+        <div id="bootText" class="boot-text">
+            <p class="fade">Initializing...</p>
+            <p class="fade delay1">Checking System...</p>
+            <p class="fade delay2 error">⚠ Something is Off...</p>
+            <p class="fade delay3">Searching for Happiness...</p>
+            <p class="fade delay4">Searching...</p>
+            <p class="fade delay5">Searching...</p>
+            <p class="fade delay6 success">💛 Power Source Detected</p>
+            <h2 class="fade delay7">PREET</h2>
+            <p class="fade delay8">Press the Power Button</p>
+            <button id="powerButton" aria-label="Power on">⏻</button>
+        </div>
+    </div>
+
+    <!-- MAIN WEBSITE -->
+    <main id="mainWebsite" class="hidden">
+        <div class="particles" id="particles"></div>
+        <div class="hearts" id="hearts"></div>
+
+        <!-- Restoration Screen -->
+        <section id="restorationScreen" class="restoration-screen">
+            <div class="restoration-box">
+                <h3>Would you like to restore happiness?</h3>
+                <button id="restoreButton">YES</button>
+            </div>
+        </section>
+
+        <!-- Intro Text -->
+        <section class="intro hidden" id="introSection">
+            <h2 class="intro-title">
+                Life is funnier<br>with a best friend<br>like you, Preet!
+            </h2>
+        </section>
+
+        <!-- Message Stack -->
+        <div class="message-box">
+            <div class="message-stack" id="messageStack"></div>
+        </div>
+
+        <!-- Birthday Card -->
+        <div class="reveal-card" id="revealCard">
+            <div class="card">
+                <!-- STEP 1: Updated Title Button -->
+                <h1 class="birthday-title">
+                    <button id="birthdayLetterBtn" class="birthday-link">
+                        Happy Birthday
+                    </button>
+                    <span class="sparkle">Preet</span> 🎂
+                </h1>
+                <p>
+                    Oye Preetu, ajj tere birthday aa te manu tere nalo vdd khushi ho rahi aa 😅😅
+                    Yr tenu pta tere nal choti jehi gall vi kinni lambi story ban jaandi aa. Te jo time nal tere nal spend kita oh bahut special ho janda....                 
+                    Main point ki yaad vi ni rehnda ke gall shuru kithon hoyi si. 😂
+                    Tera sense of humor, tera attitude, te tera pyaar mere layi bahut special aa. Tere nal gallan karna, hassna, te yaadan banana mere layi hamesha yaadgar rahuga.
+                    Rab kare tainu oh saariyan khushiyan milan jo tu mangiyan ne, te kujh oh vi jo tu kade sochiyan vi ni.
+
+                    Shoti ji advice
+                    Kade apne aap nu ghatt na samjhi. Te je kade bhull jaavein ke tu kinni kamaal di insaan ae, mainu
+                    phone kar layi. Tainu yaad karauna hi ta mera kam aa. 💛
+
+                    Happy Birthday, Preet!  🎂</p>
+            </div>
+        </div>
+
+        <!-- STEP 2: Friend Letter Overlay -->
+        <div id="friendLetter" class="friend-letter hidden">
+            <div class="letter-bg"></div>
+            <div class="letter-card">
+                <button id="closeLetter" class="letter-close" aria-label="Close letter">✕</button>
+                <h2>💛 Happy Birthday 💛</h2>
+                <div id="letterText"></div>
+                <div class="letter-end">With affection, your best friend 💛</div>
+            </div>
+        </div>
+
+        <!-- Floating Hint -->
+        <div id="revealHint" class="secretHint hidden" role="button" tabindex="0" onclick="revealBirthdayCard()"
+            onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); revealBirthdayCard(); }">
+            Tap here to reveal
+        </div>
+    </main>
+
+    <!-- White Flash & Glitch -->
+    <div id="flashScreen"></div>
+    <div id="glitchOverlay"></div>
+
+    <!-- Birthday Song -->
+    <audio id="birthdaySong" loop preload="auto">
+        <source src="birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+    <script>
+        const birthdaySong = document.getElementById("birthdaySong");
+
+        document.getElementById("powerButton").addEventListener("click", () => {
+            birthdaySong.play().catch(() => {
+                console.warn("Could not play the birthday song.");
+            });
+        });
+    </script>
+</body>
+
+</html>
